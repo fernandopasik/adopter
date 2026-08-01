@@ -9,12 +9,12 @@ describe('coverage', async () => {
   const summaryMock = mock.fn(() => ({ filesTracked: 0, filesWithImports: 0 }));
 
   const filesModule = mock.module('../../files/index.ts', {
-    namedExports: { getFiles: getFilesMock },
+    exports: { getFiles: getFilesMock },
   });
   const getTrackedImportsModule = mock.module('./get-tracked-imports.ts', {
-    defaultExport: getTrackedImportsMock,
+    exports: { default: getTrackedImportsMock },
   });
-  const summaryModule = mock.module('./summary.ts', { defaultExport: summaryMock });
+  const summaryModule = mock.module('./summary.ts', { exports: { default: summaryMock } });
 
   const coverage = (await import('./coverage.ts')).default;
 

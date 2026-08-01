@@ -9,10 +9,12 @@ describe('usage', async () => {
   const summaryMock = mock.fn<() => UsageSummary>();
 
   const packagesModule = mock.module('../../packages/index.ts', {
-    namedExports: { getPackageNames: getPackageNamesMock },
+    exports: { getPackageNames: getPackageNamesMock },
   });
-  const packageUsageModule = mock.module('./package-usage.ts', { defaultExport: packageUsageMock });
-  const summaryModule = mock.module('./summary.ts', { defaultExport: summaryMock });
+  const packageUsageModule = mock.module('./package-usage.ts', {
+    exports: { default: packageUsageMock },
+  });
+  const summaryModule = mock.module('./summary.ts', { exports: { default: summaryMock } });
 
   const usage = (await import('./usage.ts')).default;
 

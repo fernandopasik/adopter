@@ -4,7 +4,7 @@ import type { Coverage } from './coverage.ts';
 
 describe('usage text report', async () => {
   const coverageMock = mock.fn<() => Coverage>();
-  const coverageModule = mock.module('./coverage.ts', { defaultExport: coverageMock });
+  const coverageModule = mock.module('./coverage.ts', { exports: { default: coverageMock } });
 
   const text = (await import('./text.ts')).default;
 

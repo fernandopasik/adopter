@@ -10,10 +10,10 @@ describe('package usage', async () => {
   const getPackageMock = mock.fn<() => Package | undefined>();
 
   const isPackageUSedModule = mock.module('./is-package-used.ts', {
-    defaultExport: isPackageUsedMock,
+    exports: { default: isPackageUsedMock },
   });
   const packagesModule = mock.module('../../packages/index.ts', {
-    namedExports: {
+    exports: {
       getPackage: getPackageMock,
       isModuleImported: isModuleImportedMock,
       isPackageImported: isPackageImportedMock,

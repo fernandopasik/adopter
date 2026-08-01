@@ -8,15 +8,15 @@ describe('get package.json', async () => {
   const warnMock = mock.fn<() => string>();
 
   const chalkModule = mock.module('chalk', {
-    defaultExport: { yellow: mock.fn((txt: string) => txt) },
+    exports: { default: { yellow: mock.fn((txt: string) => txt) } },
   });
   const extractPackagePathModule = mock.module('./extract-package-path.ts', {
-    defaultExport: extractPackagePathMock,
+    exports: { default: extractPackagePathMock },
   });
-  const fsModule = mock.module('node:fs', { namedExports: { readFileSync: readFileSyncMock } });
-  const loglevelModule = mock.module('loglevel', { namedExports: { warn: warnMock } });
+  const fsModule = mock.module('node:fs', { exports: { readFileSync: readFileSyncMock } });
+  const loglevelModule = mock.module('loglevel', { exports: { warn: warnMock } });
   const resolvePackageModule = mock.module('./resolve-package.ts', {
-    defaultExport: resolvePackageMock,
+    exports: { default: resolvePackageMock },
   });
 
   const getPackageJson = (await import('./get-package-json.ts')).default;

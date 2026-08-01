@@ -6,7 +6,7 @@ describe('print', async () => {
   const infoMock = mock.fn();
   const setLevelMock = mock.fn();
   const loglevelMock = mock.module('loglevel', {
-    namedExports: {
+    exports: {
       getLevel: getLevelMock,
       info: infoMock,
       setLevel: setLevelMock,

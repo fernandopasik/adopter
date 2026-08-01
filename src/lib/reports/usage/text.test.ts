@@ -11,13 +11,13 @@ describe('usage text report', async () => {
     yellow: mock.fn((txt: string) => txt),
   };
   const usageMock = mock.fn<() => Usage>();
-  const usageModule = mock.module('./usage.ts', { defaultExport: usageMock });
+  const usageModule = mock.module('./usage.ts', { exports: { default: usageMock } });
   const chalkModule = mock.module('chalk', {
-    defaultExport: {
-      ...chalkMock,
-    },
-    namedExports: {
+    exports: {
       chalkStderr: chalkMock,
+      default: {
+        ...chalkMock,
+      },
       ...chalkMock,
     },
   });

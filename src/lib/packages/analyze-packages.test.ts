@@ -7,13 +7,13 @@ describe('analyze packages', async () => {
   const setPackageModsMock = mock.fn();
 
   const packagesModule = mock.module('./packages.ts', {
-    namedExports: { addPackage: addPackageMock },
+    exports: { addPackage: addPackageMock },
   });
   const setPackageDependenciesModule = mock.module('./set-package-dependencies.ts', {
-    defaultExport: setPackageDependenciesMock,
+    exports: { default: setPackageDependenciesMock },
   });
   const setPackageModsModule = mock.module('./set-package-mods.ts', {
-    defaultExport: setPackageModsMock,
+    exports: { default: setPackageModsMock },
   });
 
   const analyzePackages = (await import('./analyze-packages.ts')).default;

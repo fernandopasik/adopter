@@ -10,10 +10,10 @@ describe('set package modules', async () => {
   const getPackageMock = mock.fn<() => Package | undefined>();
 
   const packagesModule = mock.module('./packages.ts', {
-    namedExports: { getPackage: getPackageMock },
+    exports: { getPackage: getPackageMock },
   });
   const getPackageModsModule = mock.module('./get-package-mods.ts', {
-    defaultExport: getPackageModulesMock,
+    exports: { default: getPackageModulesMock },
   });
 
   const setPackageMods = (await import('./set-package-mods.ts')).default;

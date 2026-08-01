@@ -6,7 +6,7 @@ describe('get tracked imports', async () => {
   const isModuleImportedMock = mock.fn<() => boolean>();
 
   const filesModule = mock.module('../../packages/index.ts', {
-    namedExports: {
+    exports: {
       isModuleImported: isModuleImportedMock,
       isPackageImported: isPackageImportedMock,
     },

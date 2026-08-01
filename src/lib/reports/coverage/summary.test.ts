@@ -7,7 +7,7 @@ describe('coverage summary', async () => {
   const getFilePathsMock = mock.fn<() => string[]>(() => []);
 
   const filesModule = mock.module('../../files/index.ts', {
-    namedExports: { getFile: getFileMock, getFilePaths: getFilePathsMock },
+    exports: { getFile: getFileMock, getFilePaths: getFilePathsMock },
   });
 
   const summary = (await import('./summary.ts')).default;

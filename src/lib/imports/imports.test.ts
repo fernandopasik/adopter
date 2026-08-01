@@ -4,7 +4,7 @@ import { after, beforeEach, describe, it, mock } from 'node:test';
 describe('imports', async () => {
   const addPackageImportMock = mock.fn();
   const packagesModule = mock.module('../packages/index.ts', {
-    namedExports: { addPackageImport: addPackageImportMock },
+    exports: { addPackageImport: addPackageImportMock },
   });
 
   const { addImport, getImport, importKey, imports } = await import('./imports.ts');

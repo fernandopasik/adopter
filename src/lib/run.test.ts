@@ -27,37 +27,39 @@ describe('run', async () => {
   const usageTextMock = mock.fn();
 
   const filesModule = mock.module('./files/index.ts', {
-    namedExports: {
+    exports: {
       listFiles: listFilesMock,
       processFiles: processFilesMock,
     },
   });
   const loglevelModule = mock.module('loglevel', {
-    namedExports: {
+    exports: {
       debug: debugMock,
       getLevel: getLevelMock,
       setDefaultLevel: setDefaultLevelMock,
     },
   });
   const packagesModule = mock.module('./packages/index.ts', {
-    namedExports: {
+    exports: {
       analyzePackages: analyzePackagesMock,
     },
   });
   const progressModule = mock.module('progress', {
-    defaultExport: class {
-      public constructor(...args: unknown[]) {
-        progressBarMock(...args);
-      }
+    exports: {
+      default: class {
+        public constructor(...args: unknown[]) {
+          progressBarMock(...args);
+        }
 
-      // eslint-disable-next-line @typescript-eslint/class-methods-use-this
-      public tick(...args: unknown[]): void {
-        progressBarTickMock(...args);
-      }
+        // eslint-disable-next-line @typescript-eslint/class-methods-use-this
+        public tick(...args: unknown[]): void {
+          progressBarTickMock(...args);
+        }
+      },
     },
   });
   const reportsModule = mock.module('./reports/index.ts', {
-    namedExports: {
+    exports: {
       coverage: {
         text: coverageTextMock,
       },

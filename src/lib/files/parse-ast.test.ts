@@ -5,7 +5,7 @@ import { ScriptTarget, type createSourceFile, type SourceFile } from 'typescript
 describe('parse ast', async () => {
   const createSourceFileMock = mock.fn<typeof createSourceFile>();
   const tsModule = mock.module('typescript', {
-    namedExports: {
+    exports: {
       // eslint-disable-next-line @typescript-eslint/naming-convention
       ScriptTarget: { Latest: 99 },
       createSourceFile: createSourceFileMock,

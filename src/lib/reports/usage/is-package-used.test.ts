@@ -7,7 +7,7 @@ describe('is package used', async () => {
   const getPackageMock = mock.fn<() => Package | undefined>();
   const isPackageImportedMock = mock.fn(() => false);
   const packagesModule = mock.module('../../packages/index.ts', {
-    namedExports: {
+    exports: {
       getPackage: getPackageMock,
       isPackageImported: isPackageImportedMock,
     },

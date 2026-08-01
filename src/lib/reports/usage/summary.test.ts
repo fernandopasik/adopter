@@ -6,10 +6,10 @@ describe('usage summary', async () => {
   const isPackageUsedMock = mock.fn<() => boolean>();
 
   const isPackageUsedModule = mock.module('./is-package-used.ts', {
-    defaultExport: isPackageUsedMock,
+    exports: { default: isPackageUsedMock },
   });
   const packagesModule = mock.module('../../packages/index.ts', {
-    namedExports: { getPackageNames: getPackageNamesMock },
+    exports: { getPackageNames: getPackageNamesMock },
   });
 
   const summary = (await import('./summary.ts')).default;

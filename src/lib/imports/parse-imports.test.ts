@@ -4,7 +4,7 @@ import { createSourceFile, ScriptTarget } from 'typescript';
 
 describe('parse imports', async () => {
   const addImportMock = mock.fn();
-  const importsModule = mock.module('./imports.ts', { namedExports: { addImport: addImportMock } });
+  const importsModule = mock.module('./imports.ts', { exports: { addImport: addImportMock } });
 
   const parseImports = (await import('./parse-imports.ts')).default;
 

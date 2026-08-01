@@ -12,13 +12,13 @@ describe('process files', async () => {
   const readFileSyncMock = mock.fn<() => string>();
 
   const filesModule = mock.module('./files.ts', {
-    namedExports: { addFile: addFileMock, addFileImports: addFileImportsMock },
+    exports: { addFile: addFileMock, addFileImports: addFileImportsMock },
   });
-  const fsModule = mock.module('node:fs', { namedExports: { readFileSync: readFileSyncMock } });
+  const fsModule = mock.module('node:fs', { exports: { readFileSync: readFileSyncMock } });
   const importsModule = mock.module('../imports/index.ts', {
-    namedExports: { parseImports: parseImportsMock },
+    exports: { parseImports: parseImportsMock },
   });
-  const parseAstModule = mock.module('./parse-ast.ts', { defaultExport: parseAstMock });
+  const parseAstModule = mock.module('./parse-ast.ts', { exports: { default: parseAstMock } });
 
   const processFiles = (await import('./process-files.ts')).default;
 

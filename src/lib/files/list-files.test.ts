@@ -6,11 +6,11 @@ describe('list files from globs', async () => {
   const sortPathsMock = mock.fn((paths: string[]) => paths);
 
   const globbyModule = mock.module('globby', {
-    namedExports: { globbySync: globbySyncMock },
+    exports: { globbySync: globbySyncMock },
   });
 
   const sortPathsModule = mock.module('./sort-paths.ts', {
-    defaultExport: sortPathsMock,
+    exports: { default: sortPathsMock },
   });
 
   const listFiles = (await import('./list-files.ts')).default;

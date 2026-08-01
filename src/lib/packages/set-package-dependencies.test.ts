@@ -12,13 +12,13 @@ describe('set package dependencies', async () => {
   const getPackageNamesMock = mock.fn<() => string[]>(() => []);
 
   const filterTrackedDependenciesModule = mock.module('./filter-tracked-dependencies.ts', {
-    defaultExport: filterTrackedDependenciesMock,
+    exports: { default: filterTrackedDependenciesMock },
   });
   const packagesModule = mock.module('./packages.ts', {
-    namedExports: { getPackage: getPackageMock, getPackageNames: getPackageNamesMock },
+    exports: { getPackage: getPackageMock, getPackageNames: getPackageNamesMock },
   });
   const getPackageJsonModule = mock.module('./get-package-json.ts', {
-    defaultExport: getPackageJsonMock,
+    exports: { default: getPackageJsonMock },
   });
 
   const setPackageDependencies = (await import('./set-package-dependencies.ts')).default;

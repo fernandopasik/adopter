@@ -3,7 +3,7 @@ import { after, beforeEach, describe, it, mock } from 'node:test';
 
 describe('adopter cli', async () => {
   const runMock = mock.fn();
-  const runModule = mock.module('./run.ts', { defaultExport: runMock });
+  const runModule = mock.module('./run.ts', { exports: { default: runMock } });
 
   const cli = (await import('./cli.ts')).default;
 

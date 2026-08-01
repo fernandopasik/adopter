@@ -6,11 +6,11 @@ describe('get package modules', () => {
   const resolvePackageMock = mock.fn(async (specifier: string) => Promise.resolve(specifier));
 
   const chalkModule = mock.module('chalk', {
-    defaultExport: { yellow: mock.fn((txt: string) => txt) },
+    exports: { default: { yellow: mock.fn((txt: string) => txt) } },
   });
-  const loglevelModule = mock.module('loglevel', { namedExports: { warn: warnMock } });
+  const loglevelModule = mock.module('loglevel', { exports: { warn: warnMock } });
   const resolvePackageModule = mock.module('./resolve-package.ts', {
-    defaultExport: resolvePackageMock,
+    exports: { default: resolvePackageMock },
   });
 
   beforeEach(() => {
@@ -53,7 +53,7 @@ describe('get package modules', () => {
 
   it('with a default export', async () => {
     const moduleMock = mock.module('eslint-plugin-security', {
-      defaultExport: (): null => null,
+      exports: { default: (): null => null },
     });
     const getPackageModules = (await import('./get-package-mods.ts')).default;
 
@@ -66,8 +66,8 @@ describe('get package modules', () => {
 
   it('with a default and named exports', async () => {
     const moduleMock = mock.module('eslint-plugin-yml', {
-      defaultExport: (): null => null,
-      namedExports: {
+      exports: {
+        default: (): null => null,
         example1: (): null => null,
         example2: (): null => null,
       },
@@ -83,7 +83,7 @@ describe('get package modules', () => {
 
   it('with named exports', async () => {
     const moduleMock = mock.module('eslint-config-prettier', {
-      namedExports: {
+      exports: {
         example1: 'constant',
         example2: (): null => null,
         example3: {},
