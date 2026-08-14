@@ -66,15 +66,15 @@
     "del-cli": "^8.0.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
-    "eslint-import-resolver-typescript": "^4.4.5",
-    "eslint-plugin-import-x": "^4.18.1",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.19.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-security": "^4.2.1",
     "eslint-plugin-yml": "^3.10.1",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "prettier": "^3.10.1",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-pkg": "^0.22.1",
     "prettier-plugin-sh": "^0.20.2",
@@ -82,7 +82,7 @@
     "typescript-eslint": "^8.74.0"
   },
   "overrides": {
-    "glob": "14.0.4",
-    "minimatch": "11.0.8"
+    "glob": "15.0.2",
+    "minimatch": "11.0.10"
   }
 }
