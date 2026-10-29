@@ -4,12 +4,15 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import { createNodeResolver, flatConfigs as importConfigs } from 'eslint-plugin-import-x';
 import securityPlugin from 'eslint-plugin-security';
 import { configs as ymlConfigs } from 'eslint-plugin-yml';
-import { defineConfig } from 'eslint/config';
+import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
+import { fileURLToPath } from 'node:url';
 import { configs as tsConfigs } from 'typescript-eslint';
 
+const gitignorePath = fileURLToPath(new URL('.gitignore', import.meta.url));
+
 export default defineConfig([
-  { ignores: ['coverage/', 'lib/', 'bin/', 'adopter.*'] },
+  includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
   eslint.configs.all,
   importConfigs.recommended,
   importConfigs.typescript,
