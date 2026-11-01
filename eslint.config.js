@@ -19,7 +19,7 @@ export default defineConfig([
   securityPlugin.configs.recommended,
   {
     extends: [ymlConfigs.standard, ymlConfigs.prettier],
-    files: ['*.yaml', '*.yml'],
+    files: ['**/*.yaml', '**/*.yml'],
   },
   {
     files: ['**/*.js', '**/*.ts'],
