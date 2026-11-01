@@ -75,8 +75,9 @@ Also displays information on each package:
 
 ### File imports coverage
 
-This section displays a summary with the amount of files tracked and amount of files that import tracked packages.
-Also displays the list of files in your codebase and if and which packages and modules are imported on each file.
+This section displays a summary with the amount of files tracked and amount of files that import
+tracked packages. Also displays the list of files in your codebase and if and which packages and
+modules are imported on each file.
 
 ## License
 
