@@ -140,7 +140,6 @@ describe('parse import', () => {
       moduleNames: ['Dep'],
       moduleSpecifier: './dep.ts',
       named: {
-        // eslint-disable-next-line @typescript-eslint/naming-convention
         Dep: 'Dep',
       },
       packageName: null,
