@@ -39,8 +39,8 @@
     "lint": "eslint",
     "prepare": "husky",
     "start": "tsc -p tsconfig.build.json -w",
-    "test": "node --test --experimental-test-module-mocks --disable-warning=ExperimentalWarning",
-    "test:coverage": "NODE_V8_COVERAGE=./coverage c8 -r lcov node --test --experimental-test-module-mocks --disable-warning=ExperimentalWarning --experimental-test-coverage",
+    "test": "node --test --experimental-test-module-mocks",
+    "test:coverage": "c8 -r html node --test --config-file",
     "verify": "npm run format:check && npm run lint && npm run check-types && npm run test:coverage && npm run build",
     "preversion": "npm run verify"
   },
@@ -82,7 +82,7 @@
     "typescript-eslint": "^8.76.0"
   },
   "overrides": {
-    "glob": "15.0.5",
-    "minimatch": "11.0.13"
+    "glob": "15.0.10",
+    "minimatch": "11.0.22"
   }
 }
