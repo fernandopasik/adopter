@@ -16,7 +16,7 @@ export type OnFile = (
   content?: string,
   ast?: SourceFile,
   imports?: Import[],
-) => void; // eslint-disable-line @typescript-eslint/max-params
+) => void; // eslint-disable-line max-params
 
 export interface Options {
   coverage?: boolean;
@@ -61,7 +61,7 @@ const run = async (options: Options): Promise<void> => {
   });
 
   log.debug('Processing files');
-  // eslint-disable-next-line @typescript-eslint/max-params
+  // eslint-disable-next-line max-params
   processFiles(files, (filePath, filename, content, ast, imports = []) => {
     log.debug('Processing file', filePath);
 

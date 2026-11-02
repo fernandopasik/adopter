@@ -11,7 +11,7 @@ export type Callback = (
   content?: string,
   ast?: SourceFile,
   imports?: Import[],
-) => void; // eslint-disable-line @typescript-eslint/max-params
+) => void; // eslint-disable-line max-params
 
 const processFiles = (filePaths: string[] = [], callback?: Callback): void => {
   filePaths.forEach((filePath) => {
