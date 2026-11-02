@@ -60,7 +60,7 @@ describe('usage', async () => {
       { ...pkgUsage, name: 'example2' },
       { ...pkgUsage, name: 'example3' },
     ];
-    // @ts-expect-error undefined
+    // @ts-expect-error undefined error
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     packageUsageMock.mock.mockImplementation(() => usageMocks.shift()!);
 

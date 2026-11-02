@@ -56,7 +56,7 @@ describe('coverage', async () => {
 
     getFilesMock.mock.mockImplementationOnce(() => files);
     const importsMocked = [...imports];
-    // @ts-expect-error undefined
+    // @ts-expect-error undefined error
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     getTrackedImportsMock.mock.mockImplementation(() => importsMocked.shift()!);
 
