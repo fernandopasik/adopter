@@ -4,7 +4,7 @@ import type { PackageUsage, PackageUsed } from './package-usage.ts';
 import type { UsageSummary } from './summary.ts';
 import usage from './usage.ts';
 
-// eslint-disable-next-line @typescript-eslint/no-magic-numbers
+// eslint-disable-next-line @typescript-eslint/no-magic-numbers, no-magic-numbers
 const toPercentage = (num: number): string => `${(num * 100).toFixed(2)} %`;
 
 const summaryTemplate = (summary: UsageSummary): string => chalkTemplate`
