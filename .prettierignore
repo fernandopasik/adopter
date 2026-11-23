@@ -1,6 +1,7 @@
 .husky/_
-/LICENSE
 /coverage
+
+# build and temp folders
 /adopter.*
 /bin
 /lib
