@@ -1,4 +1,4 @@
-import type { ImportDeclaration, ImportSpecifier, LiteralExpression } from 'typescript';
+import type { ImportDeclaration, LiteralExpression } from 'typescript';
 import areNamedImports from './are-named-imports.ts';
 import extractPackageName from './extract-package-name.ts';
 import getImportModuleNames from './get-import-module-names.ts';
@@ -12,7 +12,7 @@ const parseImport = (statement: ImportDeclaration, filePath: string): Import => 
 
   const named: Record<string, string> | undefined = areNamedImports(namedBindings)
     ? Array.from(namedBindings.elements).reduce(
-        (acc, namedImport: ImportSpecifier) => ({
+        (acc, namedImport) => ({
           ...acc,
           [namedImport.propertyName?.text ?? namedImport.name.text]: namedImport.name.text,
         }),
