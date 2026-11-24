@@ -36,7 +36,7 @@ export const addPackageImport = (imprt: Import): void => {
 
 export const isModuleImported = (moduleName: string, packageName: string): boolean =>
   Boolean(
-    Array.from(getPackage(packageName)?.imports ?? []).find((pkg: Import) =>
+    Array.from(getPackage(packageName)?.imports ?? []).find((pkg) =>
       pkg.moduleNames.includes(moduleName),
     ),
   );
