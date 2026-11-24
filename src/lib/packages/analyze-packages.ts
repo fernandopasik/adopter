@@ -1,5 +1,3 @@
-/* eslint-disable max-lines-per-function */
-
 import chalk from 'chalk';
 import ProgressBar from 'progress';
 import { addPackage } from './packages.ts';
