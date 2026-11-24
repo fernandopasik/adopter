@@ -42,10 +42,7 @@ Package              : {bold ${highlightPackage(pkg)}}
 
 const text = (): string => {
   const { summary, packages } = usage();
-  const output = [
-    summaryTemplate(summary),
-    ...packages.map((pkg: PackageUsage) => packageTemplate(pkg)),
-  ];
+  const output = [summaryTemplate(summary), ...packages.map((pkg) => packageTemplate(pkg))];
 
   return output.join('');
 };

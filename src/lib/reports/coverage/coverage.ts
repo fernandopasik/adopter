@@ -1,4 +1,4 @@
-import { getFiles, type File } from '../../files/index.ts';
+import { getFiles } from '../../files/index.ts';
 import getTrackedImports, { type TrackedImport } from './get-tracked-imports.ts';
 import summary, { type CoverageSummary } from './summary.ts';
 
@@ -13,7 +13,7 @@ export interface Coverage {
 }
 
 const coverage = (): Coverage => ({
-  files: getFiles().map(({ filePath, imports }: File) => ({
+  files: getFiles().map(({ filePath, imports }) => ({
     filePath,
     trackedImports: getTrackedImports(Array.from(imports)),
   })),

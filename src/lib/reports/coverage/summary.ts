@@ -8,7 +8,7 @@ export interface CoverageSummary {
 const summary = (): CoverageSummary => {
   const filepaths = getFilePaths();
   const { length: filesTracked } = filepaths;
-  const { length: filesWithImports } = filepaths.filter((filepath: string) =>
+  const { length: filesWithImports } = filepaths.filter((filepath) =>
     Boolean(getFile(filepath)?.imports.size),
   );
 

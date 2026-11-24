@@ -22,7 +22,7 @@ const text = (): string => {
   const { summary, files } = coverage();
   const output = [
     summaryTemplate(summary),
-    ...files.map((file: TrackedFile) =>
+    ...files.map((file) =>
       file.trackedImports.length > 0 ? fileTemplate(file) : emptyFileTemplate(file),
     ),
   ];

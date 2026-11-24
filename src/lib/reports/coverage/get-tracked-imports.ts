@@ -10,7 +10,7 @@ const filterTrackedImports = (imports: Import[]): Import[] =>
   imports.filter((imprt) => imprt.packageName !== null && isPackageImported(imprt.packageName));
 
 const getTrackedImports = (imports: Import[] = []): TrackedImport[] =>
-  filterTrackedImports(imports).map(({ packageName, moduleNames }: Import) => ({
+  filterTrackedImports(imports).map(({ packageName, moduleNames }) => ({
     moduleNames: moduleNames.filter(
       (moduleName) => packageName !== null && isModuleImported(moduleName, packageName),
     ),
